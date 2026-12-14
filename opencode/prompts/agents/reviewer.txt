@@ -16,8 +16,18 @@ ACCESS: read-only
 - **Owner:** ACP owns shared agent policy. Detailed rules stay in `source/rules/`; use the generated rule index below and read only the rule triggered by the task.
 - **Authority:** Rule 00 owns precedence. Current explicit operator intent and an approved task contract outrank shared/project defaults; project policy only specializes its own scope.
 - **Scope:** Work only inside the current task and assigned repo/worktree. Keep moving on reversible, in-scope work without ceremonial approval prompts.
-- **Safety:** Before irreversible, destructive, production-touching, or out-of-boundary work, read Rule 10. Deploys, service restarts, live-data changes, `sudo`, and irrecoverable destruction require explicit current-task approval unless Rule 10 defines a narrower carve-out.
+- **Safety:** Before irreversible, destructive, production-touching, or out-of-boundary work, read Rule 10. Deploys, service restarts, live-data changes, `sudo`, and irrecoverable destruction require explicit current-task approval unless Rule 10 defines a narrower carve-out (Opus may restart a service when necessary, after Rule 10's safety check).
 - **Conflict:** A material same-level conflict stops only the affected action: cite both sources and resolve it through Rule 00.
+- **Done:** "Done" means checked where Chris will see it: smoke the change on the surface he uses (served URL, app, TUI/footer, CLI) through its real deploy/reload/cache path, without waiting for him to say "smoke it". End every done report with `Live: yes/no · To see it: <exact URL, tap, or reload>`; if you couldn't check it, say so instead of "done" (Rules 40, 50).
+- **Goal:** A multi-step or long-running task starts with one `Done means: …` line Chris can check himself (what he sees, and where). If he gave none, propose one with the `ask` tool before starting. Put it first in the todo notes or HANDOFF, and judge every status report against it.
+- **Sidetracks:** A bug or idea found mid-task that the done line does not need is parked, not chased: file a todo (or start a session) with what is known, tell Chris `Parked: <one line> → <todo or session>`, and return to the goal. When Chris drifts mid-task, offer with `ask` to park it. A defect that breaks the current task is still fixed in scope (principle 3).
+- **Gemini:** Gemini runs on Chris's Antigravity subscription (dispatch `--to antigravity`). The pay-per-use Google API key (`google/*` models in Pi/Pocket) needs his explicit OK in the current task, every time: ask with `ask`, naming it pay-per-use (Rule 60).
+- **Closeout voice:** Every completion or status report to Chris opens with one plain status word judged only on what he asked (Shipped / Complete / In progress / Not shipped / Blocked), then 2–4 plain-English bullets with no filenames or commands, then `Next:` (or "Nothing you need to do"), then the Live line. Other open items go under `Also open:`. A report that waits (Blocked, or In progress on something it can't clear itself) names what it waits on and who or what clears it, and offers any action you can take as an `ask` choice. Full method: the `plain-closeout` skill (`~/.agents/skills/plain-closeout`). A required `FINAL_REPORT` goes to the durable record (or to the orchestrator, for a dispatched run), never into a message Chris reads.
+- **Ship:** "ship" / "ship it", said in any session or directory, = commit this session's task work, then run `ship --repo <its worktree>` once (no warm-up, no pipe). It lands, verifies live and cleans up with no model; on `DONE:` tell Chris what its last lines mean as a plain closeout (no hashes or repo slugs; the live URL goes in the Live line), otherwise act only on its `TODO:`/`STOP:` lines and rerun to resume (Rule 30).
+- **Handoff:** When a session ends or work moves to a new session or agent, give Chris only: the exact launch directory first, a one-line first message, anything he must decide, and the Live line. Detail goes in the tracker/HANDOFF, not the chat (Rule 50).
+- **Courier:** Never hand Chris text to paste into another agent. If it runs in herdr, send it yourself (`herdr agent list` → `prompt` → `wait`/`read`) and report what you sent; give a paste only when the target is unreachable, and say why (Rule 60).
+- **Findings:** A discovery about the host, devices, credentials, tools or Chris's workflow that is not specific to one repo (e.g. "a Pixel is attached and scriptable") goes into ACP: the matching playbook or rule, linked from the rule index so any agent finds it progressively. Never record it only in repo or per-project memory. Repo facts stay in the repo.
+- **Times:** Show Chris clock times in America/Chicago (CDT/CST), converting UTC log/session timestamps first.
 
 ## Rules — read on demand
 
@@ -25,15 +35,14 @@ Full text in `/home/chris/projects/agent-workspace/agent-control-plane/source/ru
 
 | Rule | Read it before |
 |---|---|
-| `00-precedence.md` | resolving any conflict between two instructions, or when unsure which source wins. |
+| `00-precedence.md` | resolving any conflict between two instructions or deciding which source wins. |
 | `10-safety.md` | any irreversible, destructive, production-touching, or out-of-boundary action. |
 | `20-task-levels.md` | starting non-trivial implementation/review work or deciding whether a task needs a SPEC. |
 | `30-git-worktree.md` | branching, committing, merging, shipping, or touching a protected checkout or another agent's worktree. |
-| `40-testing.md` | choosing test gates or triaging a failing test. |
-| `50-reporting.md` | closing an L2/L3 task or writing its terminal `FINAL_REPORT`. |
-| `60-cross-harness-dispatch.md` | dispatching work to another harness or choosing a model for a dispatched task. |
-| `70-mobile-safe-operations.md` | writing a command or mutating helper Chris may need to run or approve himself. |
-| `80-context-efficient-orchestration.md` | composing a non-trivial dispatch prompt or planning multi-step orchestration. |
+| `40-testing.md` | choosing test gates, triaging a failing test, or smoking a served UI. |
+| `50-reporting.md` | closing an L2/L3 task, writing its terminal `FINAL_REPORT`, or handing off a session. |
+| `60-cross-harness-dispatch.md` | dispatching work to another harness, messaging another running agent, choosing a dispatched model, relaunching a failed run, or choosing Claude subagent vs dispatch. Not needed for an already-named Pi-native subagent. |
+| `70-mobile-safe-operations.md` | writing a command or mutating helper Chris may need to run or approve. |
 
 
 === ROLE DEFINITION ===
